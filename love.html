@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For Lucky ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 40px;
+            color: white;
+            font-size: 40px;
+        }
+
+        p {
+            color: white;
+            font-size: 22px;
+        }
+
+        #slideshow {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px white;
+            margin-top: 20px;
+            transition: 1s;
+        }
+
+        button {
+            margin: 15px;
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            background-color: white;
+            color: #ff4d6d;
+            cursor: pointer;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10px;
+            color: red;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Valentine’s Day, Lucky ❤️</h1>
+    <p>You are my forever, my happiness, my everything 💖</p>
+
+    <!-- Slideshow -->
+    <img id="slideshow" src="photo1.jpg">
+
+    <br>
+
+    <button onclick="showLove()">Click for a Special Message 💌</button>
+    <button onclick="playMusic()">Play Our Song 🎵</button>
+
+    <!-- Music -->
+    <audio id="bgMusic" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Slideshow
+        let images = [
+            "photo1.jpg",
+            "photo2.jpg",
+            "photo3.jpg",
+            "photo4.jpg",
+            "photo5.jpg",
+            "photo6.jpg",
+            "photo7.jpg",
+            "photo8.jpg",
+            "photo9.jpg",
+            "photo10.jpg"
+        ];
+
+        let index = 0;
+
+        setInterval(function() {
+            index++;
+            if(index >= images.length) {
+                index = 0;
+            }
+            document.getElementById("slideshow").src = images[index];
+        }, 2000);
+
+        // Love Message
+        function showLove() {
+            alert("Lucky ❤️ I feel so lucky to have you in my life. I love you forever!");
+        }
+
+        // Play Music
+        function playMusic() {
+            document.getElementById("bgMusic").play();
+        }
+
+        // Floating Hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
